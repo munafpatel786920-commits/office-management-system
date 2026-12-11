@@ -159,7 +159,7 @@
     },
     "BuyerAccount": {
       "title": "BuyerAccount",
-      "description": "App buyer license account created by Super Admin",
+      "description": "Legacy app buyer license account created by Super Admin",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
@@ -183,12 +183,99 @@
         "createdAt": { "type": "string" }
       },
       "required": ["id", "key", "role"]
+    },
+    "SubscriptionPlan": {
+      "title": "SubscriptionPlan",
+      "description": "Commercial subscription plan configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["Monthly", "Yearly", "Lifetime"] },
+        "name": { "type": "string", "maxLength": 100 },
+        "durationDays": { "type": "number" },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 16 },
+        "maxDevices": { "type": "number" },
+        "description": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "price", "currency", "maxDevices"]
+    },
+    "CustomerRecord": {
+      "title": "CustomerRecord",
+      "description": "Commercial customer and license activation record",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "maxLength": 64 },
+        "licenseId": { "type": "string", "maxLength": 64 },
+        "licenseKey": { "type": "string", "maxLength": 64 },
+        "businessName": { "type": "string", "maxLength": 150 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "mobile": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "country": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 300 },
+        "gstNumber": { "type": "string", "maxLength": 64 },
+        "plan": { "type": "string", "enum": ["Monthly", "Yearly", "Lifetime"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Failed"] },
+        "licenseStatus": { "type": "string", "enum": ["Active", "Expired", "Deactivated", "Pending"] },
+        "purchaseDate": { "type": "string" },
+        "activationDate": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "maxDevices": { "type": "number" },
+        "networkServerEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["customerId", "licenseId", "licenseKey", "businessName", "ownerName", "email", "plan", "licenseStatus"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Commercial subscription payment and receipt record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "receiptNumber": { "type": "string", "maxLength": 64 },
+        "customerId": { "type": "string", "maxLength": 64 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "businessName": { "type": "string", "maxLength": 150 },
+        "plan": { "type": "string", "enum": ["Monthly", "Yearly", "Lifetime"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 16 },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "UPI", "Bank Transfer", "Online Payment"] },
+        "transactionRef": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Pending Confirmation", "Confirmed", "Rejected"] },
+        "paymentDate": { "type": "string" },
+        "confirmedAt": { "type": "string" },
+        "confirmedBy": { "type": "string" }
+      },
+      "required": ["id", "receiptNumber", "customerId", "plan", "amount", "paymentMethod", "status", "paymentDate"]
+    },
+    "PaymentGatewayConfig": {
+      "title": "PaymentGatewayConfig",
+      "description": "Configurable UPI, Bank Transfer, and Online Payment gateway settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "upiMerchantName": { "type": "string", "maxLength": 120 },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "accountName": { "type": "string", "maxLength": 120 },
+        "accountNumber": { "type": "string", "maxLength": 64 },
+        "ifscSwift": { "type": "string", "maxLength": 64 },
+        "onlineProvider": { "type": "string", "maxLength": 80 },
+        "onlineCheckoutEnabled": { "type": "boolean" },
+        "taxPercentage": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "upiId", "onlineCheckoutEnabled", "taxPercentage"]
     }
   },
   "firestore": {
     "/employees/{employeeId}": {
       "schema": { "$ref": "#/entities/Employee" },
-      "description": "Employees collection"
+      "description": "Legacy/default employees collection"
     },
     "/departments/{departmentId}": {
       "schema": { "$ref": "#/entities/Department" },
@@ -196,43 +283,99 @@
     },
     "/attendance/{attendanceId}": {
       "schema": { "$ref": "#/entities/Attendance" },
-      "description": "Attendance collection"
+      "description": "Legacy/default attendance collection"
     },
     "/tasks/{taskId}": {
       "schema": { "$ref": "#/entities/Task" },
-      "description": "Tasks collection"
+      "description": "Legacy/default tasks collection"
     },
     "/leaveRequests/{leaveRequestId}": {
       "schema": { "$ref": "#/entities/LeaveRequest" },
-      "description": "Leave requests collection"
+      "description": "Legacy/default leave requests collection"
     },
     "/payroll/{payrollId}": {
       "schema": { "$ref": "#/entities/Payroll" },
-      "description": "Payroll collection"
+      "description": "Legacy/default payroll collection"
     },
     "/announcements/{announcementId}": {
       "schema": { "$ref": "#/entities/Announcement" },
-      "description": "Announcements collection"
+      "description": "Legacy/default announcements collection"
     },
     "/assets/{assetId}": {
       "schema": { "$ref": "#/entities/CompanyAsset" },
-      "description": "Assets collection"
+      "description": "Legacy/default assets collection"
     },
     "/appraisals/{appraisalId}": {
       "schema": { "$ref": "#/entities/Appraisal" },
-      "description": "Appraisals collection"
+      "description": "Legacy/default appraisals collection"
     },
     "/notifications/{notificationId}": {
       "schema": { "$ref": "#/entities/AppNotification" },
-      "description": "Notifications collection"
+      "description": "Legacy/default notifications collection"
     },
     "/buyerAccounts/{buyerAccountId}": {
       "schema": { "$ref": "#/entities/BuyerAccount" },
-      "description": "Buyer accounts collection"
+      "description": "Legacy buyer accounts collection"
     },
     "/accessKeys/{accessKeyId}": {
       "schema": { "$ref": "#/entities/AccessKey" },
-      "description": "Access keys collection"
+      "description": "Legacy/default access keys collection"
+    },
+    "/subscriptionPlans/{planId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPlan" },
+      "description": "Commercial subscription plans collection"
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerRecord" },
+      "description": "Commercial registered customers and licenses collection"
+    },
+    "/customers/{customerId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Customer-isolated employees subcollection"
+    },
+    "/customers/{customerId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/Attendance" },
+      "description": "Customer-isolated attendance subcollection"
+    },
+    "/customers/{customerId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Customer-isolated tasks subcollection"
+    },
+    "/customers/{customerId}/leaveRequests/{leaveRequestId}": {
+      "schema": { "$ref": "#/entities/LeaveRequest" },
+      "description": "Customer-isolated leave requests subcollection"
+    },
+    "/customers/{customerId}/payroll/{payrollId}": {
+      "schema": { "$ref": "#/entities/Payroll" },
+      "description": "Customer-isolated payroll subcollection"
+    },
+    "/customers/{customerId}/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Customer-isolated announcements subcollection"
+    },
+    "/customers/{customerId}/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/CompanyAsset" },
+      "description": "Customer-isolated assets subcollection"
+    },
+    "/customers/{customerId}/appraisals/{appraisalId}": {
+      "schema": { "$ref": "#/entities/Appraisal" },
+      "description": "Customer-isolated appraisals subcollection"
+    },
+    "/customers/{customerId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Customer-isolated notifications subcollection"
+    },
+    "/customers/{customerId}/accessKeys/{accessKeyId}": {
+      "schema": { "$ref": "#/entities/AccessKey" },
+      "description": "Customer-isolated access keys subcollection"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Commercial payments and receipts collection"
+    },
+    "/gatewayConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PaymentGatewayConfig" },
+      "description": "Payment gateway configuration collection"
     }
   }
 }

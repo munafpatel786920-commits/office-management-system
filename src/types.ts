@@ -121,3 +121,107 @@ export interface AccessKey {
   createdAt: string;
 }
 
+// ============================================================
+// Commercial Licensing, Subscription & Payment Types
+// ============================================================
+
+export type SubscriptionPlanId = 'Monthly' | 'Yearly' | 'Lifetime';
+export type LicenseStatus = 'Active' | 'Expired' | 'Deactivated' | 'Pending';
+export type PaymentMethod = 'Cash' | 'UPI' | 'Bank Transfer' | 'Online Payment';
+export type PaymentRecordStatus = 'Pending Confirmation' | 'Confirmed' | 'Rejected';
+
+export interface SubscriptionPlanConfig {
+  id: SubscriptionPlanId;
+  name: string;
+  durationDays: number | null; // 30, 365, or null for Lifetime
+  price: number;
+  currency: string;
+  maxDevices: number;
+  description: string;
+  features: string[];
+  updatedAt: string;
+}
+
+export interface AuthorizedDevice {
+  deviceId: string;
+  deviceName: string;
+  platform: string;
+  activatedAt: string;
+  lastSeenAt: string;
+  active: boolean;
+}
+
+export interface CustomerRecord {
+  customerId: string;
+  licenseId: string;
+  licenseKey: string;
+  businessName: string;
+  ownerName: string;
+  mobile: string;
+  email: string;
+  country: string;
+  state: string;
+  city: string;
+  address: string;
+  gstNumber: string;
+  plan: SubscriptionPlanId;
+  paymentStatus: 'Pending' | 'Paid' | 'Failed';
+  licenseStatus: LicenseStatus;
+  purchaseDate: string;
+  activationDate: string | null;
+  expiryDate: string | null; // ISO date string or null for Lifetime
+  maxDevices: number;
+  authorizedDevices: AuthorizedDevice[];
+  networkServerEnabled: boolean;
+  password?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PaymentRecord {
+  id: string;
+  receiptNumber: string;
+  customerId: string;
+  customerName: string;
+  businessName: string;
+  plan: SubscriptionPlanId;
+  amount: number;
+  taxAmount?: number;
+  totalAmount?: number;
+  currency: string;
+  paymentMethod: PaymentMethod;
+  transactionRef: string;
+  status: PaymentRecordStatus;
+  paymentDate: string;
+  confirmedAt?: string;
+  confirmedBy?: string;
+  notes?: string;
+}
+
+export interface PaymentGatewayConfig {
+  id: string;
+  upiId: string;
+  upiMerchantName: string;
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  ifscSwift: string;
+  onlineProvider: string;
+  onlineCheckoutEnabled: boolean;
+  taxPercentage: number;
+  updatedAt: string;
+}
+
+export interface LicenseSession {
+  mode: 'licensed' | 'demo' | 'network';
+  customerId?: string;
+  licenseKey?: string;
+  deviceId: string;
+  deviceName: string;
+  networkServerUrl?: string;
+  customer?: CustomerRecord;
+  remainingDays?: number | null;
+  isExpired?: boolean;
+  expiryAlertLevel?: 'none' | '7d' | '3d' | '1d' | 'today' | 'expired';
+  verifiedAt?: string;
+}

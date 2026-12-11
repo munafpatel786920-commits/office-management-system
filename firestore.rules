@@ -1,9 +1,313 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
+
+    // Global safety net
     match /{document=**} {
-      allow read, write: if true;
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isSuperAdminAuth() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email == 'patelmunaf90@gmail.com';
+    }
+
+    // ---- Existing HRMS Validation Helpers ----
+    function isValidEmployee(data) {
+      return data.keys().hasAll(['id', 'name', 'email', 'role']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.name is string && data.name.size() <= 100 &&
+             data.email is string && data.email.size() <= 150 &&
+             data.role is string && data.role.size() <= 32;
+    }
+
+    function isValidDepartment(data) {
+      return data.keys().hasAll(['id', 'name']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.name is string && data.name.size() <= 100;
+    }
+
+    function isValidAttendance(data) {
+      return data.keys().hasAll(['id', 'employeeId', 'date']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.employeeId is string && data.employeeId.size() <= 64 &&
+             data.date is string && data.date.size() <= 32;
+    }
+
+    function isValidTask(data) {
+      return data.keys().hasAll(['id', 'title', 'assignedTo']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.title is string && data.title.size() <= 200 &&
+             data.assignedTo is string && data.assignedTo.size() <= 64;
+    }
+
+    function isValidLeaveRequest(data) {
+      return data.keys().hasAll(['id', 'employeeId', 'leaveType', 'startDate', 'endDate']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.employeeId is string && data.employeeId.size() <= 64 &&
+             data.leaveType is string && data.leaveType.size() <= 32 &&
+             data.startDate is string && data.startDate.size() <= 32 &&
+             data.endDate is string && data.endDate.size() <= 32;
+    }
+
+    function isValidPayroll(data) {
+      return data.keys().hasAll(['id', 'employeeId', 'month', 'netSalary']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.employeeId is string && data.employeeId.size() <= 64 &&
+             data.month is string && data.month.size() <= 64 &&
+             data.netSalary is number;
+    }
+
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll(['id', 'title', 'content']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.title is string && data.title.size() <= 200 &&
+             data.content is string && data.content.size() <= 2000;
+    }
+
+    function isValidCompanyAsset(data) {
+      return data.keys().hasAll(['id', 'assetName']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.assetName is string && data.assetName.size() <= 150;
+    }
+
+    function isValidAppraisal(data) {
+      return data.keys().hasAll(['id', 'employeeId', 'rating']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.employeeId is string && data.employeeId.size() <= 64 &&
+             data.rating is number;
+    }
+
+    function isValidAppNotification(data) {
+      return data.keys().hasAll(['id', 'title', 'message']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.title is string && data.title.size() <= 150 &&
+             data.message is string && data.message.size() <= 500;
+    }
+
+    function isValidBuyerAccount(data) {
+      return data.keys().hasAll(['id', 'email', 'password', 'companyName']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.email is string && data.email.size() <= 150 &&
+             data.password is string && data.password.size() <= 100 &&
+             data.companyName is string && data.companyName.size() <= 150;
+    }
+
+    function isValidAccessKey(data) {
+      return data.keys().hasAll(['id', 'key', 'role']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.key is string && data.key.size() == 4 &&
+             data.role is string && data.role.size() <= 32;
+    }
+
+    // ---- Commercial Licensing Validation Helpers ----
+    function isValidSubscriptionPlan(data) {
+      return data.keys().hasAll(['id', 'name', 'price', 'currency', 'maxDevices']) &&
+             data.id in ['Monthly', 'Yearly', 'Lifetime'] &&
+             data.name is string && data.name.size() <= 100 &&
+             data.price is number && data.price >= 0 &&
+             data.currency is string && data.currency.size() <= 16 &&
+             data.maxDevices is number && data.maxDevices >= 1 && data.maxDevices <= 500;
+    }
+
+    function isValidCustomerRecord(data) {
+      return data.keys().hasAll(['customerId', 'licenseId', 'licenseKey', 'businessName', 'ownerName', 'email', 'plan', 'licenseStatus']) &&
+             data.customerId is string && data.customerId.size() <= 64 &&
+             data.licenseId is string && data.licenseId.size() <= 64 &&
+             data.licenseKey is string && data.licenseKey.size() <= 64 &&
+             data.businessName is string && data.businessName.size() <= 150 &&
+             data.ownerName is string && data.ownerName.size() <= 120 &&
+             data.email is string && data.email.size() <= 150 &&
+             data.plan in ['Monthly', 'Yearly', 'Lifetime'] &&
+             data.licenseStatus in ['Active', 'Expired', 'Deactivated', 'Pending'] &&
+             (!('authorizedDevices' in data) || (data.authorizedDevices is list && data.authorizedDevices.size() <= 500));
+    }
+
+    function isValidPaymentRecord(data) {
+      return data.keys().hasAll(['id', 'receiptNumber', 'customerId', 'plan', 'amount', 'paymentMethod', 'status', 'paymentDate']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.receiptNumber is string && data.receiptNumber.size() <= 64 &&
+             data.customerId is string && data.customerId.size() <= 64 &&
+             data.plan in ['Monthly', 'Yearly', 'Lifetime'] &&
+             data.amount is number && data.amount >= 0 &&
+             data.paymentMethod in ['Cash', 'UPI', 'Bank Transfer', 'Online Payment'] &&
+             data.status in ['Pending Confirmation', 'Confirmed', 'Rejected'] &&
+             data.paymentDate is string && data.paymentDate.size() <= 64;
+    }
+
+    function isValidGatewayConfig(data) {
+      return data.keys().hasAll(['id', 'upiId', 'onlineCheckoutEnabled', 'taxPercentage']) &&
+             data.id is string && data.id.size() <= 64 &&
+             data.upiId is string && data.upiId.size() <= 120 &&
+             data.onlineCheckoutEnabled is bool &&
+             data.taxPercentage is number && data.taxPercentage >= 0 && data.taxPercentage <= 50;
+    }
+
+    // ---- Existing Root Collections (Preserved for existing data) ----
+    match /employees/{employeeId} {
+      allow list: if true;
+      allow get, delete: if isValidId(employeeId);
+      allow create, update: if isValidId(employeeId) && isValidEmployee(request.resource.data);
+    }
+
+    match /departments/{departmentId} {
+      allow list: if true;
+      allow get, delete: if isValidId(departmentId);
+      allow create, update: if isValidId(departmentId) && isValidDepartment(request.resource.data);
+    }
+
+    match /attendance/{attendanceId} {
+      allow list: if true;
+      allow get, delete: if isValidId(attendanceId);
+      allow create, update: if isValidId(attendanceId) && isValidAttendance(request.resource.data);
+    }
+
+    match /tasks/{taskId} {
+      allow list: if true;
+      allow get, delete: if isValidId(taskId);
+      allow create, update: if isValidId(taskId) && isValidTask(request.resource.data);
+    }
+
+    match /leaveRequests/{leaveRequestId} {
+      allow list: if true;
+      allow get, delete: if isValidId(leaveRequestId);
+      allow create, update: if isValidId(leaveRequestId) && isValidLeaveRequest(request.resource.data);
+    }
+
+    match /payroll/{payrollId} {
+      allow list: if true;
+      allow get, delete: if isValidId(payrollId);
+      allow create, update: if isValidId(payrollId) && isValidPayroll(request.resource.data);
+    }
+
+    match /announcements/{announcementId} {
+      allow list: if true;
+      allow get, delete: if isValidId(announcementId);
+      allow create, update: if isValidId(announcementId) && isValidAnnouncement(request.resource.data);
+    }
+
+    match /assets/{assetId} {
+      allow list: if true;
+      allow get, delete: if isValidId(assetId);
+      allow create, update: if isValidId(assetId) && isValidCompanyAsset(request.resource.data);
+    }
+
+    match /appraisals/{appraisalId} {
+      allow list: if true;
+      allow get, delete: if isValidId(appraisalId);
+      allow create, update: if isValidId(appraisalId) && isValidAppraisal(request.resource.data);
+    }
+
+    match /notifications/{notificationId} {
+      allow list: if true;
+      allow get, delete: if isValidId(notificationId);
+      allow create, update: if isValidId(notificationId) && isValidAppNotification(request.resource.data);
+    }
+
+    match /buyerAccounts/{buyerAccountId} {
+      allow list: if true;
+      allow get, delete: if isValidId(buyerAccountId);
+      allow create, update: if isValidId(buyerAccountId) && isValidBuyerAccount(request.resource.data);
+    }
+
+    match /accessKeys/{accessKeyId} {
+      allow list: if true;
+      allow get, delete: if isValidId(accessKeyId);
+      allow create, update: if isValidId(accessKeyId) && isValidAccessKey(request.resource.data);
+    }
+
+    // ---- Commercial Licensing & Subscription Collections ----
+    match /subscriptionPlans/{planId} {
+      allow list: if true;
+      allow get: if isValidId(planId);
+      allow create, update: if isValidId(planId) && isValidSubscriptionPlan(request.resource.data);
+      allow delete: if isSuperAdminAuth();
+    }
+
+    match /customers/{customerId} {
+      allow list: if true;
+      allow get, delete: if isValidId(customerId);
+      allow create, update: if isValidId(customerId) && isValidCustomerRecord(request.resource.data);
+
+      // Customer-isolated Office Management Subcollections
+      match /employees/{docId} {
+        allow list: if isValidId(customerId);
+        allow get, delete: if isValidId(customerId) && isValidId(docId);
+        allow create, update: if isValidId(customerId) && isValidId(docId) && isValidEmployee(request.resource.data);
+      }
+      match /attendance/{docId} {
+        allow list: if isValidId(customerId);
+        allow get, delete: if isValidId(customerId) && isValidId(docId);
+        allow create, update: if isValidId(customerId) && isValidId(docId) && isValidAttendance(request.resource.data);
+      }
+      match /tasks/{docId} {
+        allow list: if isValidId(customerId);
+        allow get, delete: if isValidId(customerId) && isValidId(docId);
+        allow create, update: if isValidId(customerId) && isValidId(docId) && isValidTask(request.resource.data);
+      }
+      match /leaveRequests/{docId} {
+        allow list: if isValidId(customerId);
+        allow get, delete: if isValidId(customerId) && isValidId(docId);
+        allow create, update: if isValidId(customerId) && isValidId(docId) && isValidLeaveRequest(request.resource.data);
+      }
+      match /payroll/{docId} {
+        allow list: if isValidId(customerId);
+        allow get, delete: if isValidId(customerId) && isValidId(docId);
+        allow create, update: if isValidId(customerId) && isValidId(docId) && isValidPayroll(request.resource.data);
+      }
+      match /announcements/{docId} {
+        allow list: if isValidId(customerId);
+        allow get, delete: if isValidId(customerId) && isValidId(docId);
+        allow create, update: if isValidId(customerId) && isValidId(docId) && isValidAnnouncement(request.resource.data);
+      }
+      match /assets/{docId} {
+        allow list: if isValidId(customerId);
+        allow get, delete: if isValidId(customerId) && isValidId(docId);
+        allow create, update: if isValidId(customerId) && isValidId(docId) && isValidCompanyAsset(request.resource.data);
+      }
+      match /appraisals/{docId} {
+        allow list: if isValidId(customerId);
+        allow get, delete: if isValidId(customerId) && isValidId(docId);
+        allow create, update: if isValidId(customerId) && isValidId(docId) && isValidAppraisal(request.resource.data);
+      }
+      match /notifications/{docId} {
+        allow list: if isValidId(customerId);
+        allow get, delete: if isValidId(customerId) && isValidId(docId);
+        allow create, update: if isValidId(customerId) && isValidId(docId) && isValidAppNotification(request.resource.data);
+      }
+      match /accessKeys/{docId} {
+        allow list: if isValidId(customerId);
+        allow get, delete: if isValidId(customerId) && isValidId(docId);
+        allow create, update: if isValidId(customerId) && isValidId(docId) && isValidAccessKey(request.resource.data);
+      }
+    }
+
+    match /payments/{paymentId} {
+      allow list: if true;
+      allow get, delete: if isValidId(paymentId);
+      allow create, update: if isValidId(paymentId) && isValidPaymentRecord(request.resource.data);
+    }
+
+    match /gatewayConfig/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if false;
+      allow create, update: if isValidId(configId) && isValidGatewayConfig(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /systemConfig/{configId} {
+      allow get: if isValidId(configId);
+      allow create, update: if isValidId(configId) && request.resource.data.keys().hasAll(['passwordHash', 'salt', 'email', 'updatedAt']);
+      allow list, delete: if false;
     }
   }
 }
