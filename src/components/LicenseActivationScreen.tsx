@@ -206,19 +206,19 @@ export const LicenseActivationScreen: React.FC<LicenseActivationScreenProps> = (
       {/* Tally-Style Dark Navy Blue Title Bar */}
       <header className="bg-[#0B2545] text-white px-4 sm:px-8 py-3 border-b-2 border-[#1D4E89] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="bg-white p-1 rounded-lg h-10 flex items-center justify-center shadow-xs">
-            <img
-              src="/assets/aistudio/Gemini_Generated_Image_yik2auyik2auyik2_24a02baf.png"
-              alt="Global Software Logo"
-              className="h-8 w-auto object-contain"
-            />
-          </div>
+          <img
+            src="/assets/aistudio/global_software_icon_transparent.png"
+            alt="Global Software Emblem"
+            className="h-9 w-9 object-contain shrink-0 drop-shadow-md"
+          />
           <div>
-            <div className="text-sm font-extrabold tracking-wider leading-tight text-white">
-              GLOBAL SOFTWARE
+            <div className="text-sm font-extrabold tracking-wider leading-tight text-white flex items-center gap-2">
+              <span>GLOBAL SOFTWARE</span>
+              <span className="text-slate-400 font-normal">|</span>
+              <span className="text-amber-300 font-bold">Office Management System</span>
             </div>
             <div className="text-[11px] text-slate-300 font-medium tracking-wide">
-              OFFICE MANAGEMENT SYSTEM
+              Commercial License &amp; Activation Portal
             </div>
           </div>
         </div>
@@ -237,13 +237,22 @@ export const LicenseActivationScreen: React.FC<LicenseActivationScreenProps> = (
       {/* Main Centered Tally-Style White License Dialog */}
       <main className="flex-1 flex items-center justify-center p-4 sm:p-8">
         <div className="w-full max-w-2xl bg-white border border-slate-300 rounded-lg shadow-xl overflow-hidden">
-          {/* Global Software Brand Banner with Official Logo */}
-          <div className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-center">
+          {/* Global Software Brand Banner with Transparent Logo & Office Management System */}
+          <div className="bg-white border-b border-slate-200 px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
             <img
-              src="/assets/aistudio/Gemini_Generated_Image_yik2auyik2auyik2_24a02baf.png"
-              alt="Global Software — Empowering Your Digital World"
-              className="h-16 sm:h-20 w-auto object-contain max-w-full"
+              src="/assets/aistudio/global_software_logo_transparent.png"
+              alt="Global Software Logo"
+              className="h-14 sm:h-16 w-auto object-contain max-w-full shrink-0"
             />
+            <div className="hidden sm:block h-10 w-[1.5px] bg-slate-200 shrink-0" />
+            <div className="text-center sm:text-left">
+              <h2 className="text-lg sm:text-2xl font-black text-[#0B2545] tracking-tight leading-tight">
+                Office Management System
+              </h2>
+              <p className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Commercial Enterprise Edition
+              </p>
+            </div>
           </div>
 
           {/* Dialog Header Bar */}

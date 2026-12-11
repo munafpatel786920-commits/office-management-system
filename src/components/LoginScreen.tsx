@@ -30,6 +30,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   onLogin,
   onBackToActivation,
   companyName,
+  companyLogo,
   buyerAccounts,
   accessKeys,
 }) => {
@@ -186,9 +187,17 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
           {/* Header Branding */}
           <div className="text-center">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white flex items-center justify-center mx-auto mb-3 shadow-xl border border-white/20">
-              <Briefcase className="w-8 h-8" />
-            </div>
+            {companyLogo ? (
+              <img
+                src={companyLogo}
+                alt={companyName}
+                className="h-14 w-auto max-w-[180px] object-contain mx-auto mb-3 drop-shadow-md"
+              />
+            ) : (
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white flex items-center justify-center mx-auto mb-3 shadow-xl border border-white/20">
+                <Briefcase className="w-8 h-8" />
+              </div>
+            )}
             <h2 className="text-2xl font-black text-slate-900 tracking-tight">Office Portal Login</h2>
             <p className="text-xs font-semibold text-slate-500 mt-1">
               Sign in with your Registered License ID &amp; Password or Staff PIN

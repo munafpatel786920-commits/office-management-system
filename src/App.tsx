@@ -74,7 +74,7 @@ const defaultBuyers: BuyerAccount[] = [
   { id: '1', email: 'client@workpulse.com', password: 'password123', companyName: 'Acme Global Corp', plan: 'Enterprise Plan', createdAt: '2026-01-15' },
 ];
 
-type AppView = 'activation' | 'login' | 'workspace' | 'superadmin' | 'expired';
+type AppView = 'activation' | 'login' | 'workspace' | 'superadmin' | 'expired' | 'loading';
 
 const DEMO_RESTRICTED_TABS = new Set(['payroll', 'reports', 'ai-assistant']);
 
@@ -151,7 +151,7 @@ export default function App() {
     return localStorage.getItem('workpulse_comp_name') || 'Global Software Office';
   });
   const [companyLogo, setCompanyLogo] = useState(() => {
-    return localStorage.getItem('workpulse_comp_logo') || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=150&q=80';
+    return localStorage.getItem('workpulse_comp_logo') || '/assets/aistudio/global_software_icon_transparent.png';
   });
 
   useEffect(() => {
@@ -705,7 +705,14 @@ export default function App() {
     }
   };
 
-  // Activation & Auth Handlers
+  // Activation & Auth Handlers with Loading Screen Transition
+  const triggerLoadingAndNavigate = (target: AppView) => {
+    setAppView('loading');
+    setTimeout(() => {
+      setAppView(target);
+    }, 1400);
+  };
+
   const handleActivateDemo = () => {
     const dev = getDeviceIdentity();
     const demoSession: LicenseSession = {
@@ -721,7 +728,7 @@ export default function App() {
     setCompanyName('Global Software (Demo Company)');
     setUserRole('Admin');
     setCurrentTab('dashboard');
-    setAppView('workspace');
+    triggerLoadingAndNavigate('workspace');
   };
 
   const handleActivateLicensed = (session: LicenseSession) => {
@@ -733,9 +740,9 @@ export default function App() {
     localStorage.setItem('workpulse_logged_in', 'true');
     setCurrentTab('dashboard');
     if (session.isExpired || session.customer?.licenseStatus === 'Expired' || session.customer?.licenseStatus === 'Deactivated') {
-      setAppView('expired');
+      triggerLoadingAndNavigate('expired');
     } else {
-      setAppView('workspace');
+      triggerLoadingAndNavigate('workspace');
     }
   };
 
@@ -743,7 +750,7 @@ export default function App() {
     setUserRole(role);
     localStorage.setItem('workpulse_logged_in', 'true');
     localStorage.setItem('workpulse_user_role', role);
-    setAppView('workspace');
+    triggerLoadingAndNavigate('workspace');
   };
 
   const handleLogoutToStaffLogin = () => {
@@ -777,11 +784,40 @@ export default function App() {
       verifiedAt: new Date().toISOString(),
     };
     persistLicenseSession(nextSession);
-    setAppView('workspace');
     verifyLicenseWithServer(nextSession);
+    triggerLoadingAndNavigate('workspace');
   };
 
   // Top-level Views
+  if (appView === 'loading') {
+    return (
+      <div className="min-h-screen bg-[#0B2545] flex flex-col items-center justify-center p-6 text-white select-none">
+        <div className="w-full max-w-md bg-slate-900/90 border border-slate-700/60 rounded-2xl p-8 shadow-2xl flex flex-col items-center text-center space-y-6">
+          <img
+            src="/assets/aistudio/global_software_logo_transparent.png"
+            alt="Global Software Logo"
+            className="h-16 w-auto object-contain drop-shadow-lg animate-pulse"
+          />
+          <div className="space-y-2">
+            <h2 className="text-xl font-black tracking-tight text-white">
+              Office Management System
+            </h2>
+            <p className="text-xs text-slate-400 font-medium">
+              Initializing Global Software Enterprise Suite &amp; Secure Cloud Workspace...
+            </p>
+          </div>
+          <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden border border-slate-700">
+            <div className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 h-full rounded-full animate-pulse w-3/4" />
+          </div>
+          <div className="flex items-center gap-2 text-[11px] text-slate-400 font-semibold tracking-wider uppercase">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+            <span>Secure Connection Established</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (appView === 'activation') {
     return (
       <LicenseActivationScreen
