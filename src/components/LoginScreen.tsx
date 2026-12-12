@@ -97,255 +97,264 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 flex flex-col lg:flex-row items-center justify-center p-4 lg:p-12 selection:bg-blue-500 selection:text-white">
-      {/* Left Column: App Advertising & Feature Showcase */}
+    <div className="min-h-screen bg-gradient-to-br from-[#071931] via-[#0B2545] to-[#0D4A6B] flex flex-col lg:flex-row items-center justify-center p-4 lg:p-12 selection:bg-blue-500 selection:text-white">
+      {/* Left Column: Software Brand & Feature Showcase */}
       <div className="w-full lg:w-1/2 max-w-2xl text-white space-y-8 p-6 lg:p-12">
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-4 h-4 text-blue-400" />
-            <span>Global Software • Enterprise HRMS</span>
+          <div className="flex items-center gap-3">
+            <img
+              src="/assets/aistudio/global_software_icon_transparent.png"
+              alt="Global Software"
+              className="h-10 w-10 object-contain drop-shadow-md"
+            />
+            <span className="text-xs font-bold tracking-wider uppercase text-amber-300">
+              Global Software · Commercial Enterprise Suite
+            </span>
           </div>
-          <h1 className="text-4xl lg:text-6xl font-black tracking-tight text-white">
+          <h1 className="text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight [text-wrap:balance]">
             Office Management{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-teal-300 to-amber-300">
               System
             </span>
           </h1>
-          <p className="text-slate-300 text-base leading-relaxed">
-            The complete commercial HR, payroll, attendance, asset, and corporate task management platform for{' '}
-            <strong className="text-white">{companyName}</strong>. Backed by Google Firebase & Global Software Licensing.
+          <p className="text-slate-200 text-base leading-relaxed max-w-xl">
+            The unified commercial HR, payroll, attendance, asset, and corporate workflow platform for{' '}
+            <strong className="text-white">{companyName}</strong>.
           </p>
         </div>
 
-        {/* Feature Highlights */}
+        {/* Colour-Coded Module Highlights */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl flex items-start gap-3.5 shadow-lg">
-            <div className="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+          <div className="bg-white/8 border border-white/15 p-4 rounded-xl flex items-start gap-3.5 shadow-md">
+            <div className="w-10 h-10 rounded-lg bg-blue-500/25 border border-blue-400/40 flex items-center justify-center text-sky-300 shrink-0">
               <Users className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-bold text-white text-sm">Employee Directory</h3>
-              <p className="text-xs text-slate-400 mt-0.5">Complete staff profiles, roles & departments.</p>
+              <p className="text-xs text-slate-300 mt-0.5">Staff profiles, roles &amp; department controls.</p>
             </div>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl flex items-start gap-3.5 shadow-lg">
-            <div className="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+          <div className="bg-white/8 border border-white/15 p-4 rounded-xl flex items-start gap-3.5 shadow-md">
+            <div className="w-10 h-10 rounded-lg bg-teal-500/25 border border-teal-400/40 flex items-center justify-center text-teal-300 shrink-0">
               <Receipt className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-white text-sm">Global Payroll</h3>
-              <p className="text-xs text-slate-400 mt-0.5">Multi-currency salary & allowance automation.</p>
+              <h3 className="font-bold text-white text-sm">Payroll &amp; Payslips</h3>
+              <p className="text-xs text-slate-300 mt-0.5">Automated salary, deductions &amp; printable slips.</p>
             </div>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl flex items-start gap-3.5 shadow-lg">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+          <div className="bg-white/8 border border-white/15 p-4 rounded-xl flex items-start gap-3.5 shadow-md">
+            <div className="w-10 h-10 rounded-lg bg-emerald-500/25 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-white text-sm">Task & Leave Flow</h3>
-              <p className="text-xs text-slate-400 mt-0.5">Real-time task boards & leave approvals.</p>
+              <h3 className="font-bold text-white text-sm">Task &amp; Leave Flow</h3>
+              <p className="text-xs text-slate-300 mt-0.5">Real-time task tracking &amp; leave approvals.</p>
             </div>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl flex items-start gap-3.5 shadow-lg">
-            <div className="w-10 h-10 rounded-xl bg-amber-600/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+          <div className="bg-white/8 border border-white/15 p-4 rounded-xl flex items-start gap-3.5 shadow-md">
+            <div className="w-10 h-10 rounded-lg bg-amber-500/25 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
               <Database className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-white text-sm">Firebase Cloud</h3>
-              <p className="text-xs text-slate-400 mt-0.5">Isolated customer workspaces & secure Firestore storage.</p>
+              <h3 className="font-bold text-white text-sm">Secure Cloud Sync</h3>
+              <p className="text-xs text-slate-300 mt-0.5">Isolated company workspace &amp; backup safety.</p>
             </div>
           </div>
         </div>
 
-        <div className="pt-2 flex items-center gap-4 text-xs text-slate-400">
+        <div className="pt-2 flex flex-wrap items-center gap-5 text-xs text-slate-300">
           <div className="flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-            <span>Enterprise Grade Security</span>
+            <span>Licensed Enterprise Security</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-            <span>99.9% Uptime SLA</span>
+            <Shield className="w-4 h-4 text-sky-400" />
+            <span>Role-Based Access Control</span>
           </div>
         </div>
       </div>
 
       {/* Right Column: Portal Login Card */}
       <div className="w-full lg:w-1/2 max-w-md flex items-center justify-center p-4">
-        <div className="w-full bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-8 space-y-6">
-          <div>
-            <button
-              onClick={onBackToActivation}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>License Screen</span>
-            </button>
-          </div>
+        <div className="w-full bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+          <div className="h-1.5 w-full bg-gradient-to-r from-[#0B2545] via-blue-600 via-teal-500 to-amber-500" />
+          <div className="p-8 space-y-6">
+            <div>
+              <button
+                onClick={onBackToActivation}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B2545] hover:text-blue-700 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>License Screen</span>
+              </button>
+            </div>
 
-          {/* Header Branding */}
-          <div className="text-center">
-            {companyLogo ? (
-              <img
-                src={companyLogo}
-                alt={companyName}
-                className="h-14 w-auto max-w-[180px] object-contain mx-auto mb-3 drop-shadow-md"
-              />
-            ) : (
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white flex items-center justify-center mx-auto mb-3 shadow-xl border border-white/20">
-                <Briefcase className="w-8 h-8" />
+            {/* Header Branding */}
+            <div className="text-center">
+              {companyLogo ? (
+                <img
+                  src={companyLogo}
+                  alt={companyName}
+                  className="h-14 w-auto max-w-[180px] object-contain mx-auto mb-3 drop-shadow-sm"
+                />
+              ) : (
+                <div className="w-16 h-16 rounded-xl bg-gradient-to-tr from-[#0B2545] via-blue-600 to-teal-500 text-white flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <Briefcase className="w-8 h-8" />
+                </div>
+              )}
+              <h2 className="text-2xl font-black text-[#0B2545] tracking-tight">Office Portal Login</h2>
+              <p className="text-xs font-semibold text-slate-500 mt-1">
+                Sign in with your Registered License ID &amp; Password or Staff PIN
+              </p>
+            </div>
+
+            {/* Login Mode Toggle Tabs */}
+            <div className="flex p-1 bg-slate-100 rounded-xl text-xs font-bold border border-slate-200">
+              <button
+                type="button"
+                onClick={() => {
+                  setLoginMode('email');
+                  setError('');
+                }}
+                className={`flex-1 py-2 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                  loginMode === 'email'
+                    ? 'bg-gradient-to-r from-[#0B2545] to-blue-700 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>Email &amp; Password</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setLoginMode('pin');
+                  setError('');
+                }}
+                className={`flex-1 py-2 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                  loginMode === 'pin'
+                    ? 'bg-gradient-to-r from-[#0B2545] to-teal-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Key className="w-3.5 h-3.5" />
+                <span>Staff PIN</span>
+              </button>
+            </div>
+
+            {error && (
+              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2.5">
+                <Shield className="w-4 h-4 text-rose-600 shrink-0" />
+                <span>{error}</span>
               </div>
             )}
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Office Portal Login</h2>
-            <p className="text-xs font-semibold text-slate-500 mt-1">
-              Sign in with your Registered License ID &amp; Password or Staff PIN
-            </p>
-          </div>
 
-          {/* Login Mode Toggle Tabs */}
-          <div className="flex p-1 bg-slate-100 rounded-xl text-xs font-bold">
-            <button
-              type="button"
-              onClick={() => {
-                setLoginMode('email');
-                setError('');
-              }}
-              className={`flex-1 py-2 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                loginMode === 'email'
-                  ? 'bg-white text-[#0B2545] shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Mail className="w-3.5 h-3.5" />
-              <span>Email &amp; Password</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setLoginMode('pin');
-                setError('');
-              }}
-              className={`flex-1 py-2 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                loginMode === 'pin'
-                  ? 'bg-white text-[#0B2545] shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Key className="w-3.5 h-3.5" />
-              <span>Staff PIN</span>
-            </button>
-          </div>
-
-          {error && (
-            <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-rose-600 shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          {/* Mode 1: Email & Password Login */}
-          {loginMode === 'email' ? (
-            <form onSubmit={handleEmailPasswordLogin} className="space-y-4">
-              <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Registered Email (Login ID) *
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <input
-                    type="email"
-                    required
-                    placeholder="Enter registered email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setError('');
-                    }}
-                    className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-medium"
-                  />
+            {/* Mode 1: Email & Password Login */}
+            {loginMode === 'email' ? (
+              <form onSubmit={handleEmailPasswordLogin} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Registered Email (Login ID) *
+                  </label>
+                  <div className="relative">
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                      type="email"
+                      required
+                      placeholder="Enter registered email"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        setError('');
+                      }}
+                      className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 font-medium"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Password *
-                </label>
-                <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <input
-                    type="password"
-                    required
-                    placeholder="Enter password"
-                    value={password}
-                    onChange={(e) => {
-                      setPassword(e.target.value);
-                      setError('');
-                    }}
-                    className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-medium"
-                  />
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Password *
+                  </label>
+                  <div className="relative">
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                      type="password"
+                      required
+                      placeholder="Enter password"
+                      value={password}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        setError('');
+                      }}
+                      className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 font-medium"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-md shadow-blue-600/30 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer disabled:opacity-60"
-              >
-                <span>{loading ? 'Verifying...' : 'Sign In with Email & Password'}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </form>
-          ) : (
-            /* Mode 2: Staff 4-Digit Access Key PIN */
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
-              <div className="flex items-center gap-2 text-slate-900 font-bold text-xs uppercase tracking-wider">
-                <Key className="w-4 h-4 text-blue-600" />
-                <span>Staff Access Key PIN</span>
-              </div>
-              <form onSubmit={handlePinLogin} className="space-y-3">
-                <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <input
-                    type="text"
-                    maxLength={4}
-                    inputMode="numeric"
-                    required
-                    placeholder="Enter 4-digit PIN"
-                    value={accessKey}
-                    onChange={(e) => {
-                      const val = e.target.value.replace(/\D/g, '').slice(0, 4);
-                      setAccessKey(val);
-                      setError('');
-                    }}
-                    className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-lg tracking-widest text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-mono font-bold text-center tabular-nums"
-                  />
-                </div>
                 <button
                   type="submit"
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-md shadow-blue-600/30 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer"
+                  disabled={loading}
+                  className="w-full bg-gradient-to-r from-[#0B2545] via-blue-700 to-blue-600 hover:from-[#133A6B] hover:to-blue-500 text-white font-bold py-3 rounded-xl shadow-md shadow-blue-900/20 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer disabled:opacity-60"
                 >
-                  <span>Authenticate with PIN</span>
+                  <span>{loading ? 'Verifying...' : 'Sign In with Email & Password'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </form>
-            </div>
-          )}
+            ) : (
+              /* Mode 2: Staff 4-Digit Access Key PIN */
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+                <div className="flex items-center gap-2 text-[#0B2545] font-bold text-xs">
+                  <Key className="w-4 h-4 text-teal-600" />
+                  <span>Staff 4-Digit Access Key PIN</span>
+                </div>
+                <form onSubmit={handlePinLogin} className="space-y-3">
+                  <div className="relative">
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                      type="text"
+                      maxLength={4}
+                      inputMode="numeric"
+                      required
+                      placeholder="Enter 4-digit PIN"
+                      value={accessKey}
+                      onChange={(e) => {
+                        const val = e.target.value.replace(/\D/g, '').slice(0, 4);
+                        setAccessKey(val);
+                        setError('');
+                      }}
+                      className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-lg tracking-widest text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition-all font-mono font-bold text-center tabular-nums"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-600 hover:to-emerald-500 text-white font-bold py-3 rounded-xl shadow-md shadow-teal-900/20 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer"
+                  >
+                    <span>Authenticate with PIN</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </form>
+              </div>
+            )}
 
-          <div className="text-center pt-2 space-y-1 border-t border-slate-100">
-            <p className="text-[11px] text-slate-600 font-medium">
-              Copyright Global software contact for support{' '}
-              <a
-                href="mailto:patelmunaf90@gmail.com"
-                className="text-purple-600 underline hover:text-purple-800 font-bold"
-              >
-                patelmunaf90@gmail.com
-              </a>
-            </p>
-            <span className="text-[10px] text-slate-400 block">
-              Office Management System • Enterprise Security
-            </span>
+            <div className="text-center pt-3 space-y-1 border-t border-slate-100">
+              <p className="text-[11px] text-slate-600 font-medium">
+                Copyright Global Software · Contact support:{' '}
+                <a
+                  href="mailto:patelmunaf90@gmail.com"
+                  className="text-blue-700 underline hover:text-blue-900 font-bold"
+                >
+                  patelmunaf90@gmail.com
+                </a>
+              </p>
+              <span className="text-[10px] text-slate-400 block">
+                Office Management System · Enterprise Security
+              </span>
+            </div>
           </div>
         </div>
       </div>

@@ -791,27 +791,32 @@ export default function App() {
   // Top-level Views
   if (appView === 'loading') {
     return (
-      <div className="min-h-screen bg-[#0B2545] flex flex-col items-center justify-center p-6 text-white select-none">
-        <div className="w-full max-w-md bg-slate-900/90 border border-slate-700/60 rounded-2xl p-8 shadow-2xl flex flex-col items-center text-center space-y-6">
-          <img
-            src="/assets/aistudio/global_software_logo_transparent.png"
-            alt="Global Software Logo"
-            className="h-16 w-auto object-contain drop-shadow-lg animate-pulse"
-          />
-          <div className="space-y-2">
-            <h2 className="text-xl font-black tracking-tight text-white">
-              Office Management System
-            </h2>
-            <p className="text-xs text-slate-400 font-medium">
-              Initializing Global Software Enterprise Suite &amp; Secure Cloud Workspace...
-            </p>
-          </div>
-          <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden border border-slate-700">
-            <div className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 h-full rounded-full animate-pulse w-3/4" />
-          </div>
-          <div className="flex items-center gap-2 text-[11px] text-slate-400 font-semibold tracking-wider uppercase">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>Secure Connection Established</span>
+      <div className="min-h-screen bg-gradient-to-br from-[#071931] via-[#0B2545] to-[#0D4A6B] flex flex-col items-center justify-center p-6 text-white select-none">
+        <div className="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+          <div className="h-1.5 w-full bg-gradient-to-r from-blue-500 via-teal-400 to-amber-400" />
+          <div className="p-8 flex flex-col items-center text-center space-y-6">
+            <img
+              src="/assets/aistudio/global_software_icon_transparent.png"
+              alt="Global Software Logo"
+              className="h-16 w-16 object-contain drop-shadow-lg"
+            />
+            <div className="space-y-1.5">
+              <div className="text-xs font-extrabold tracking-widest uppercase text-amber-300">
+                Global Software
+              </div>
+              <h2 className="text-xl font-black tracking-tight text-white">
+                Office Management System
+              </h2>
+              <p className="text-xs text-blue-100/90 font-medium">
+                Initializing Global Software Enterprise Suite &amp; Secure Workspace...
+              </p>
+            </div>
+            <div className="w-full bg-slate-900/70 rounded-full h-2 overflow-hidden border border-white/10">
+              <div className="bg-gradient-to-r from-sky-400 via-teal-400 to-amber-400 h-full w-2/3 rounded-full animate-loading-sweep" />
+            </div>
+            <div className="text-xs text-sky-200 font-semibold tracking-wide">
+              Loading Modules &amp; Synchronizing Data
+            </div>
           </div>
         </div>
       </div>
@@ -873,7 +878,7 @@ export default function App() {
     ['7d', '3d', '1d', 'today'].includes(expiryLevel);
 
   return (
-    <div className="flex h-screen bg-slate-50 font-sans text-slate-900 antialiased overflow-hidden">
+    <div className="flex h-screen bg-[#F1F5F9] font-sans text-slate-900 antialiased overflow-hidden">
       {/* Sidebar Navigation */}
       <Sidebar
         currentTab={currentTab}
@@ -899,23 +904,24 @@ export default function App() {
           setCurrentTab={setCurrentTab}
           employees={employees}
           tasks={tasks}
+          currentTab={currentTab}
         />
 
         <main className="flex-1 overflow-y-auto p-6 lg:p-8 custom-scrollbar space-y-5">
           {/* DEMO MODE Banner */}
           {isDemoMode && (
-            <div className="bg-amber-50 border border-amber-300 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div className="bg-gradient-to-r from-amber-50 via-orange-50/70 to-amber-50 border border-amber-300 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print shadow-xs">
               <div className="flex items-start sm:items-center gap-3">
-                <div className="px-2.5 py-1 rounded bg-amber-600 text-white text-[11px] font-extrabold uppercase tracking-wider shrink-0">
-                  DEMO MODE
-                </div>
+                <span className="px-2.5 py-1 rounded-md bg-gradient-to-r from-amber-600 to-orange-600 text-white text-[11px] font-extrabold tracking-wide shrink-0">
+                  Demo Mode
+                </span>
                 <p className="text-xs font-medium text-amber-950">
                   Global Software Evaluation Mode — Salary &amp; Payroll, Reports &amp; Analytics, AI HR Advisor, and bulk cloud sync are restricted.
                 </p>
               </div>
               <button
                 onClick={() => setAppView('activation')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#0f2942] hover:bg-[#173a5c] text-white text-xs font-semibold rounded-lg shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-[#0B2545] to-blue-700 hover:from-[#133A6B] hover:to-blue-600 text-white text-xs font-bold rounded-lg shrink-0 cursor-pointer shadow-xs"
               >
                 <KeyRound className="w-3.5 h-3.5" />
                 <span>Activate License</span>
@@ -951,7 +957,7 @@ export default function App() {
                       : `License Expiring Soon (${licenseSession.remainingDays} day${licenseSession.remainingDays === 1 ? '' : 's'} left)`}
                   </strong>{' '}
                   <span className="opacity-90">
-                    Plan: {licenseSession.customer.plan} • Expiry Date:{' '}
+                    Plan: {licenseSession.customer.plan} · Expiry Date:{' '}
                     <span className="font-mono tabular-nums">{licenseSession.customer.expiryDate?.slice(0, 10)}</span>. Renew now to avoid disruption.
                   </span>
                 </div>
@@ -959,7 +965,7 @@ export default function App() {
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={() => setCurrentTab('customer-account')}
-                  className="px-3 py-1.5 bg-[#0f2942] hover:bg-[#173a5c] text-white text-xs font-semibold rounded-lg cursor-pointer"
+                  className="px-3 py-1.5 bg-[#0B2545] hover:bg-blue-800 text-white text-xs font-semibold rounded-lg cursor-pointer"
                 >
                   Renew Now
                 </button>
@@ -977,33 +983,33 @@ export default function App() {
           <div
             className={`px-4 py-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs font-medium no-print ${
               userRole === 'Admin'
-                ? 'bg-blue-50/70 border-blue-200 text-blue-900'
+                ? 'bg-gradient-to-r from-blue-50 via-sky-50 to-teal-50 border-blue-200 text-[#0B2545]'
                 : userRole === 'Manager'
-                ? 'bg-purple-50/70 border-purple-200 text-purple-900'
-                : 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
+                ? 'bg-gradient-to-r from-indigo-50 to-sky-50 border-indigo-200 text-indigo-950'
+                : 'bg-gradient-to-r from-teal-50 to-emerald-50 border-teal-200 text-teal-950'
             }`}
           >
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <ShieldCheck className="w-4 h-4 shrink-0 text-blue-700" />
               <span>
                 Role: <strong>{userRole}</strong>
                 {activeCustomerId ? (
                   <>
-                    {' '}• Customer ID: <span className="font-mono">{activeCustomerId}</span> • Isolated Firebase Workspace
+                    {' '}· Customer ID: <span className="font-mono font-semibold">{activeCustomerId}</span> · Isolated Cloud Workspace
                   </>
                 ) : isDemoMode ? (
-                  ' • Local Evaluation Sandbox'
+                  ' · Local Evaluation Sandbox'
                 ) : (
-                  ' • Cloud Firebase Synced'
+                  ' · Cloud Synced Workspace'
                 )}
               </span>
             </div>
             {licenseSession?.customer && (
               <button
                 onClick={() => setCurrentTab('customer-account')}
-                className="text-[11px] font-semibold underline hover:no-underline cursor-pointer tabular-nums"
+                className="text-xs font-bold text-blue-700 hover:text-blue-900 underline hover:no-underline cursor-pointer tabular-nums"
               >
-                {licenseSession.customer.plan} Plan •{' '}
+                {licenseSession.customer.plan} Plan ·{' '}
                 {licenseSession.customer.plan === 'Lifetime'
                   ? 'No Expiry'
                   : `${licenseSession.remainingDays ?? '—'} days left`}
@@ -1013,42 +1019,45 @@ export default function App() {
 
           {/* Demo Restricted Gate */}
           {isTabDemoRestricted ? (
-            <div className="max-w-xl mx-auto mt-10 bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-5 shadow-sm">
-              <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto">
-                <Lock className="w-7 h-7" />
-              </div>
-              <div className="space-y-2">
-                <span className="inline-block px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold uppercase tracking-wider">
-                  DEMO MODE RESTRICTION
-                </span>
-                <h2 className="text-xl font-bold text-slate-900">
-                  Commercial License Required
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  <strong>
-                    {currentTab === 'payroll'
-                      ? 'Salary & Payroll Processing'
-                      : currentTab === 'reports'
-                      ? 'Reports & Analytics'
-                      : 'AI HR Advisor'}
-                  </strong>{' '}
-                  is disabled in Demo Mode. Activate a Monthly, Yearly, or Lifetime Global Software license to unlock all enterprise modules with dedicated Firebase isolation.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <button
-                  onClick={() => setAppView('activation')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0f2942] hover:bg-[#173a5c] text-white text-xs font-semibold rounded-lg cursor-pointer"
-                >
-                  <KeyRound className="w-4 h-4" />
-                  <span>Activate / Register License</span>
-                </button>
-                <button
-                  onClick={() => setCurrentTab('dashboard')}
-                  className="px-4 py-2.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg cursor-pointer"
-                >
-                  Return to Dashboard
-                </button>
+            <div className="max-w-xl mx-auto mt-10 bg-white border border-slate-200 rounded-xl overflow-hidden text-center shadow-md">
+              <div className="h-1.5 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500" />
+              <div className="p-8 space-y-5">
+                <div className="w-14 h-14 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto">
+                  <Lock className="w-7 h-7" />
+                </div>
+                <div className="space-y-2">
+                  <div className="text-xs font-bold text-amber-700 tracking-wide">
+                    Demo Mode Restriction
+                  </div>
+                  <h2 className="text-xl font-black text-[#0B2545]">
+                    Commercial License Required
+                  </h2>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    <strong>
+                      {currentTab === 'payroll'
+                        ? 'Salary & Payroll Processing'
+                        : currentTab === 'reports'
+                        ? 'Reports & Analytics'
+                        : 'AI HR Advisor'}
+                    </strong>{' '}
+                    is disabled in Demo Mode. Activate a Monthly, Yearly, or Lifetime Global Software license to unlock all enterprise modules with dedicated cloud isolation.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <button
+                    onClick={() => setAppView('activation')}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#0B2545] to-blue-700 hover:from-[#133A6B] hover:to-blue-600 text-white text-xs font-bold rounded-lg cursor-pointer shadow-sm"
+                  >
+                    <KeyRound className="w-4 h-4" />
+                    <span>Activate / Register License</span>
+                  </button>
+                  <button
+                    onClick={() => setCurrentTab('dashboard')}
+                    className="px-4 py-2.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg cursor-pointer"
+                  >
+                    Return to Dashboard
+                  </button>
+                </div>
               </div>
             </div>
           ) : (
@@ -1177,21 +1186,24 @@ export default function App() {
                     onSwitchLicenseScreen={() => setAppView('activation')}
                   />
                 ) : (
-                  <div className="max-w-xl mx-auto mt-10 bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-4">
-                    <Sparkles className="w-8 h-8 text-blue-600 mx-auto" />
-                    <h2 className="text-xl font-bold text-slate-900">
-                      {isDemoMode ? 'Demo Evaluation Session' : 'Legacy Client Workspace'}
-                    </h2>
-                    <p className="text-sm text-slate-600">
-                      Activate a Global Software commercial license key to view customer subscription details, authorized devices, official payment receipts, and online renewals.
-                    </p>
-                    <button
-                      onClick={() => setAppView('activation')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0f2942] hover:bg-[#173a5c] text-white text-xs font-semibold rounded-lg cursor-pointer"
-                    >
-                      <KeyRound className="w-4 h-4" />
-                      <span>Open License Activation Screen</span>
-                    </button>
+                  <div className="max-w-xl mx-auto mt-10 bg-white border border-slate-200 rounded-xl overflow-hidden text-center shadow-sm">
+                    <div className="h-1.5 w-full bg-gradient-to-r from-[#0B2545] via-blue-600 to-teal-500" />
+                    <div className="p-8 space-y-4">
+                      <Sparkles className="w-8 h-8 text-blue-600 mx-auto" />
+                      <h2 className="text-xl font-black text-[#0B2545]">
+                        {isDemoMode ? 'Demo Evaluation Session' : 'Legacy Client Workspace'}
+                      </h2>
+                      <p className="text-sm text-slate-600">
+                        Activate a Global Software commercial license key to view customer subscription details, authorized devices, official payment receipts, and online renewals.
+                      </p>
+                      <button
+                        onClick={() => setAppView('activation')}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#0B2545] to-blue-700 hover:from-[#133A6B] hover:to-blue-600 text-white text-xs font-bold rounded-lg cursor-pointer shadow-sm"
+                      >
+                        <KeyRound className="w-4 h-4" />
+                        <span>Open License Activation Screen</span>
+                      </button>
+                    </div>
                   </div>
                 )
               )}
@@ -1218,65 +1230,68 @@ export default function App() {
 
       {/* Quick Action Modal */}
       {isQuickAddOpen && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center z-50 p-4 no-print">
-          <div className="bg-white rounded-3xl shadow-2xl border border-slate-100 w-full max-w-md overflow-hidden p-6">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-              <h3 className="font-bold text-slate-900 text-lg">Quick Actions</h3>
-              <button onClick={() => setIsQuickAddOpen(false)} className="p-1 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+        <div className="fixed inset-0 bg-[#0B2545]/60 backdrop-blur-xs flex items-center justify-center z-50 p-4 no-print">
+          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#0B2545] via-blue-600 via-teal-500 to-amber-500" />
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                <h3 className="font-extrabold text-[#0B2545] text-lg">Quick Actions</h3>
+                <button onClick={() => setIsQuickAddOpen(false)} className="p-1 text-slate-400 hover:text-slate-700 rounded-lg cursor-pointer">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
 
-            <div className="space-y-3">
-              <button
-                onClick={() => { setIsQuickAddOpen(false); setCurrentTab('employees'); }}
-                className="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-600 font-semibold text-xs transition-all border border-slate-100 group cursor-pointer"
-              >
-                <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <Users className="w-4 h-4" />
-                </div>
-                <span>Add New Employee</span>
-              </button>
+              <div className="space-y-2.5">
+                <button
+                  onClick={() => { setIsQuickAddOpen(false); setCurrentTab('employees'); }}
+                  className="w-full flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-800 hover:text-blue-700 font-bold text-xs transition-all border border-slate-200 hover:border-blue-300 group cursor-pointer"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <Users className="w-4 h-4" />
+                  </div>
+                  <span>Add New Employee</span>
+                </button>
 
-              <button
-                onClick={() => { setIsQuickAddOpen(false); setCurrentTab('tasks'); }}
-                className="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-purple-50 text-slate-700 hover:text-purple-600 font-semibold text-xs transition-all border border-slate-100 group cursor-pointer"
-              >
-                <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <CheckSquare className="w-4 h-4" />
-                </div>
-                <span>Assign New Task</span>
-              </button>
+                <button
+                  onClick={() => { setIsQuickAddOpen(false); setCurrentTab('tasks'); }}
+                  className="w-full flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 hover:bg-violet-50 text-slate-800 hover:text-violet-700 font-bold text-xs transition-all border border-slate-200 hover:border-violet-300 group cursor-pointer"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-violet-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <CheckSquare className="w-4 h-4" />
+                  </div>
+                  <span>Assign New Task</span>
+                </button>
 
-              <button
-                onClick={() => { setIsQuickAddOpen(false); setCurrentTab('announcements'); }}
-                className="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-600 font-semibold text-xs transition-all border border-slate-100 group cursor-pointer"
-              >
-                <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <Users className="w-4 h-4" />
-                </div>
-                <span>Post Announcement</span>
-              </button>
+                <button
+                  onClick={() => { setIsQuickAddOpen(false); setCurrentTab('announcements'); }}
+                  className="w-full flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 font-bold text-xs transition-all border border-slate-200 hover:border-emerald-300 group cursor-pointer"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <Users className="w-4 h-4" />
+                  </div>
+                  <span>Post Announcement</span>
+                </button>
 
-              <button
-                onClick={() => { setIsQuickAddOpen(false); setCurrentTab('payroll'); }}
-                className="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 font-semibold text-xs transition-all border border-slate-100 group cursor-pointer"
-              >
-                <div className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <Receipt className="w-4 h-4" />
-                </div>
-                <span>Run Monthly Payroll</span>
-              </button>
+                <button
+                  onClick={() => { setIsQuickAddOpen(false); setCurrentTab('payroll'); }}
+                  className="w-full flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-800 hover:text-teal-700 font-bold text-xs transition-all border border-slate-200 hover:border-teal-300 group cursor-pointer"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-teal-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <Receipt className="w-4 h-4" />
+                  </div>
+                  <span>Run Monthly Payroll</span>
+                </button>
 
-              <button
-                onClick={() => { setIsQuickAddOpen(false); setCurrentTab('customer-account'); }}
-                className="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-900 font-semibold text-xs transition-all border border-slate-100 group cursor-pointer"
-              >
-                <div className="w-9 h-9 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <span>View License &amp; Billing</span>
-              </button>
+                <button
+                  onClick={() => { setIsQuickAddOpen(false); setCurrentTab('customer-account'); }}
+                  className="w-full flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 hover:bg-amber-50 text-slate-800 hover:text-amber-800 font-bold text-xs transition-all border border-slate-200 hover:border-amber-300 group cursor-pointer"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <span>View License &amp; Billing</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

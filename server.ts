@@ -12,6 +12,9 @@ const __dirname = path.dirname(__filename);
 const app = createApiApp();
 const PORT = Number(process.env.PORT || 3000);
 
+// Always serve public/assets directly with proper image MIME types
+app.use('/assets', express.static(path.resolve(process.cwd(), 'public', 'assets')));
+
 // Setup Vite middleware in development
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {

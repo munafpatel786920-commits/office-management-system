@@ -46,20 +46,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const isDemo = licenseSession?.mode === 'demo';
 
   const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'employees', label: 'Employees', icon: Users },
-    { id: 'attendance', label: 'Attendance', icon: Clock },
-    { id: 'tasks', label: 'Task Management', icon: CheckSquare },
-    { id: 'leaves', label: 'Leave Requests', icon: CalendarDays },
-    { id: 'departments', label: 'Departments', icon: Building2 },
-    { id: 'payroll', label: 'Salary & Payroll', icon: Receipt },
-    { id: 'announcements', label: 'Announcements', icon: Megaphone },
-    { id: 'assets', label: 'Asset Management', icon: Laptop },
-    { id: 'appraisals', label: 'Appraisals & Reviews', icon: Award },
-    { id: 'reports', label: 'Reports & Analytics', icon: BarChart3 },
-    { id: 'ai-assistant', label: 'AI HR Advisor', icon: Sparkles, badge: 'AI' },
-    { id: 'customer-account', label: 'License & Billing', icon: ShieldCheck },
-    { id: 'settings', label: 'Settings', icon: SettingsIcon },
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, accent: 'text-sky-400', activeBg: 'from-blue-600 to-sky-500' },
+    { id: 'employees', label: 'Employees', icon: Users, accent: 'text-cyan-400', activeBg: 'from-cyan-600 to-blue-600' },
+    { id: 'attendance', label: 'Attendance', icon: Clock, accent: 'text-emerald-400', activeBg: 'from-emerald-600 to-teal-500' },
+    { id: 'tasks', label: 'Task Management', icon: CheckSquare, accent: 'text-violet-400', activeBg: 'from-violet-600 to-indigo-600' },
+    { id: 'leaves', label: 'Leave Requests', icon: CalendarDays, accent: 'text-amber-400', activeBg: 'from-amber-600 to-orange-500' },
+    { id: 'departments', label: 'Departments', icon: Building2, accent: 'text-teal-400', activeBg: 'from-teal-600 to-emerald-600' },
+    { id: 'payroll', label: 'Salary & Payroll', icon: Receipt, accent: 'text-lime-400', activeBg: 'from-emerald-600 to-green-600' },
+    { id: 'announcements', label: 'Announcements', icon: Megaphone, accent: 'text-rose-400', activeBg: 'from-rose-600 to-pink-600' },
+    { id: 'assets', label: 'Asset Management', icon: Laptop, accent: 'text-indigo-400', activeBg: 'from-indigo-600 to-blue-600' },
+    { id: 'appraisals', label: 'Appraisals & Reviews', icon: Award, accent: 'text-orange-400', activeBg: 'from-orange-500 to-amber-500' },
+    { id: 'reports', label: 'Reports & Analytics', icon: BarChart3, accent: 'text-blue-400', activeBg: 'from-blue-600 to-indigo-600' },
+    { id: 'ai-assistant', label: 'AI HR Advisor', icon: Sparkles, accent: 'text-amber-300', activeBg: 'from-amber-500 to-orange-600', badge: 'AI' },
+    { id: 'customer-account', label: 'License & Billing', icon: ShieldCheck, accent: 'text-yellow-400', activeBg: 'from-amber-600 to-yellow-600' },
+    { id: 'settings', label: 'Settings', icon: SettingsIcon, accent: 'text-slate-300', activeBg: 'from-slate-600 to-slate-500' },
   ];
 
   const filteredMenuItems = menuItems.filter(item => {
@@ -74,24 +74,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
   });
 
   return (
-    <aside className="w-64 bg-white text-slate-700 flex flex-col h-screen sticky top-0 border-r border-slate-200 shrink-0 select-none shadow-xs no-print">
-      {/* App Branding with Company Logo */}
-      <div className="h-16 flex items-center px-5 gap-3 border-b border-slate-200 bg-white">
+    <aside className="w-64 bg-gradient-to-b from-[#081D38] via-[#0B2545] to-[#0E2F57] text-slate-200 flex flex-col h-screen sticky top-0 border-r border-slate-800/80 shrink-0 select-none shadow-xl no-print">
+      {/* Top Color Spectrum Strip */}
+      <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-teal-400 to-amber-400 shrink-0" />
+
+      {/* App Branding with Transparent Logo */}
+      <div className="h-16 flex items-center px-5 gap-3 border-b border-white/10 bg-black/15">
         <img
           src={companyLogo}
           alt="Company Logo"
-          className="w-10 h-10 rounded-xl object-cover border border-slate-200 shadow-xs shrink-0 bg-slate-100"
+          className="w-9 h-9 object-contain shrink-0 drop-shadow-md"
         />
         <div className="min-w-0 flex-1">
-          <h1 className="font-bold text-slate-900 text-sm truncate tracking-tight">{companyName}</h1>
-          <span className="text-[11px] text-blue-700 font-semibold tracking-wide block truncate">
-            {isDemo ? 'Global Software • DEMO' : licenseSession?.customer?.plan ? `${licenseSession.customer.plan} License` : 'Global Software OMS'}
+          <h1 className="font-extrabold text-white text-sm truncate tracking-tight">{companyName}</h1>
+          <span className="text-[11px] text-amber-300 font-semibold tracking-wide block truncate">
+            {isDemo ? 'Global Software · Demo' : licenseSession?.customer?.plan ? `${licenseSession.customer.plan} License` : 'Global Software OMS'}
           </span>
         </div>
       </div>
 
       {/* Navigation Menu */}
-      <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto custom-scrollbar">
+      <nav className="flex-1 px-3 py-3 space-y-1 overflow-y-auto custom-scrollbar">
         {filteredMenuItems.map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;
@@ -101,18 +104,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               key={item.id}
               onClick={() => setCurrentTab(item.id)}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group relative cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group relative cursor-pointer ${
                 isActive
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20 font-semibold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? `bg-gradient-to-r ${item.activeBg} text-white shadow-md shadow-black/25 font-semibold`
+                  : 'text-slate-300 hover:text-white hover:bg-white/10'
               }`}
             >
-              <Icon className={`w-5 h-5 transition-transform group-hover:scale-110 ${isActive ? 'text-white' : 'text-slate-500 group-hover:text-blue-600'}`} />
-              <span className="flex-1 text-left truncate">{item.label}</span>
+              <Icon className={`w-4.5 h-4.5 transition-transform duration-150 group-hover:scale-110 shrink-0 ${isActive ? 'text-white' : item.accent}`} />
+              <span className="flex-1 text-left truncate whitespace-nowrap">{item.label}</span>
               {isDemoLocked ? (
-                <Lock className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white/90' : 'text-amber-600'}`} />
+                <Lock className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white/90' : 'text-amber-400'}`} />
               ) : item.badge ? (
-                <span className="text-[10px] px-1.5 py-0.5 bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold rounded-md shadow">
+                <span className="text-[10px] px-1.5 py-0.5 bg-amber-400 text-[#0B2545] font-extrabold rounded">
                   {item.badge}
                 </span>
               ) : null}
@@ -122,30 +125,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       {/* License Switch Shortcut + Footer User Info */}
-      <div className="p-3 border-t border-slate-200 bg-slate-50 space-y-2.5">
+      <div className="p-3 border-t border-white/10 bg-black/20 space-y-2.5">
         {onOpenLicenseActivation && (
           <button
             onClick={onOpenLicenseActivation}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-blue-400/30 bg-blue-500/15 hover:bg-blue-500/25 text-xs font-bold text-sky-200 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <KeyRound className="w-3.5 h-3.5 text-blue-700" />
+            <KeyRound className="w-3.5 h-3.5 text-amber-300" />
             <span>{isDemo ? 'Activate Full License' : 'License Activation'}</span>
           </button>
         )}
 
-        <div className="flex items-center gap-3 px-1">
+        <div className="flex items-center gap-3 px-1.5 py-1 rounded-xl bg-white/5 border border-white/10">
           <img
             src={companyLogo}
             alt={companyName}
-            className="w-9 h-9 rounded-xl object-cover border border-slate-200 shadow-xs bg-white"
+            className="w-8 h-8 object-contain shrink-0 drop-shadow-sm"
           />
           <div className="flex-1 min-w-0">
-            <h4 className="text-sm font-semibold text-slate-800 truncate">{userRole === 'SuperAdmin' ? 'Super Admin' : `${userRole} User`}</h4>
-            <p className="text-xs text-slate-500 truncate">{companyName}</p>
+            <h4 className="text-xs font-bold text-white truncate">{userRole === 'SuperAdmin' ? 'Super Admin' : `${userRole} User`}</h4>
+            <p className="text-[11px] text-slate-300 truncate">{companyName}</p>
           </div>
           <button
             onClick={onLogout}
-            className="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-slate-200 transition-colors cursor-pointer"
+            className="text-slate-300 hover:text-rose-300 p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
             title="Switch Staff PIN / Sign Out"
           >
             <LogOut className="w-4 h-4" />
